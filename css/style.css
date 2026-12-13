@@ -1,0 +1,36 @@
+
+/* MOCO — Initial design foundation */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F7F3E9;
+    color: #344C3B;
+    font-family: Georgia, serif;
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2rem;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+}
