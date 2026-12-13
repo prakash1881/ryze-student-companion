@@ -1,36 +1,312 @@
 
-/* MOCO — Initial design foundation */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+:root {
+    --green: #355b3e;
+    --dark-green: #263f2e;
+    --cream: #fbf6e9;
+    --orange: #e9a66b;
+    --soft-pink: #f2d8c7;
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #F7F3E9;
-    color: #344C3B;
-    font-family: Georgia, serif;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark-green);
 }
 
-#app {
-    min-height: 100vh;
+/* Navigation */
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 7%;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--dark-green);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: var(--dark-green);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a66c40;
+}
+
+/* Welcome section */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 30px;
+    overflow: hidden;
+    padding: 120px 20px 90px;
+
+    background:
+        radial-gradient(ellipse at 80% 70%, #f9d49c 0%, transparent 35%),
+        radial-gradient(ellipse at 15% 85%, #9cb18b 0%, transparent 40%),
+        linear-gradient(145deg, #e9c6b6, #f7e6c5 48%, #9eaf91);
 }
 
-h1 {
-    font-size: clamp(3rem, 8vw, 6rem);
+.hero::before {
+    content: "✿      ✧          ❀        ✧";
+    position: absolute;
+    top: 23%;
+    left: 8%;
+    font-size: 35px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 25px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero::after {
+    content: "✧        ❀        ✿";
+    position: absolute;
+    bottom: 17%;
+    right: 8%;
+    font-size: 35px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 25px;
+    animation: float 7s ease-in-out infinite reverse;
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 2;
+    animation: appear 1.2s ease both;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: var(--green);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 9vw, 110px);
+    font-weight: 500;
     font-style: italic;
-    margin-bottom: 20px;
+    line-height: 1.1;
+    color: var(--dark-green);
 }
 
-h2 {
-    font-size: 2rem;
-    letter-spacing: 8px;
-    margin-bottom: 15px;
+.hero h1 span {
+    color: #bd8155;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 9vw, 105px);
+    letter-spacing: 10px;
+    margin-top: 5px;
+    color: var(--green);
+}
+
+.tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 23px;
+    line-height: 1.6;
+    margin: 20px 0 30px;
+}
+
+.enter-button {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 16px 35px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.enter-button:hover {
+    background: var(--dark-green);
+    transform: translateY(-4px);
+}
+
+.enter-button span {
+    margin-left: 10px;
+}
+
+.small-note {
+    margin-top: 22px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+.scroll-note {
+    position: absolute;
+    bottom: 25px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* About section */
+
+.about {
+    padding: 110px 20px;
+    text-align: center;
+    max-width: 750px;
+    margin: auto;
+}
+
+.about h2,
+.features h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 25px;
+}
+
+.about > p:not(.eyebrow) {
+    line-height: 1.9;
+    color: #687566;
+    margin-bottom: 25px;
+}
+
+.text-link {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Feature cards */
+
+.features {
+    padding: 90px 7%;
+    text-align: center;
+    background: #eee9d9;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.feature-card {
+    background: #fffaf0;
+    padding: 35px 22px;
+    border-radius: 18px 24px 17px 25px;
+    box-shadow: 0 8px 25px rgba(65, 72, 48, 0.06);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.feature-card span {
+    font-size: 35px;
+}
+
+.feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin: 17px 0 10px;
+}
+
+.feature-card p {
+    color: #788073;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #788073;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Animations */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 750px) {
+    .navbar {
+        padding: 20px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero::before,
+    .hero::after {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    nav {
+        gap: 8px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
 }
