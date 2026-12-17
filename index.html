@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3e9">
+  <title>MOCO | Your Space to Grow</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- WELCOME SCREEN -->
+  <section id="welcome-screen" class="welcome-screen">
+    <div class="welcome-content">
+      <p class="eyebrow">A LITTLE SPACE FOR YOU</p>
+      <h1>Believe <span>&amp;</span> Hope</h1>
+      <h2>MOCO</h2>
+      <p>A little space to grow,<br>create and become.</p>
+      <button id="enter-button" class="primary-button" type="button">
+        Enter MOCO →
+      </button>
+      <small>Take your time. You're growing. ♡</small>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app-screen" class="app-screen hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="#home" class="brand" data-page="home">MOCO ♡</a>
+      <p class="sidebar-label">YOUR LITTLE WORLD</p>
+
+      <button class="nav-item active" data-page="home" type="button">⌂ &nbsp; Home</button>
+      <button class="nav-item" data-page="mindspace" type="button">🌿 &nbsp; Mindspace</button>
+      <button class="nav-item" data-page="flowboard" type="button">🎨 &nbsp; Flowboard</button>
+      <button class="nav-item" data-page="planner" type="button">🌻 &nbsp; Planner</button>
+      <button class="nav-item" data-page="focus" type="button">⏳ &nbsp; Focus</button>
+      <button class="nav-item" data-page="creative" type="button">✎ &nbsp; Creative Space</button>
+      <button class="nav-item" data-page="unplug" type="button">☁ &nbsp; Unplug</button>
+      <button class="nav-item" data-page="circle" type="button">♡ &nbsp; MOCO Circle</button>
+
+      <div class="sidebar-bottom">
+        <p>Small steps count.</p>
+        <span>Made with ♡ by MOCO</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="back-button" class="back-button" type="button">
+            ← Back
+          </button>
+          <span>MOCO / <span id="current-section">Home</span></span>
+        </div>
+        <span class="today-date" id="today-date"></span>
+      </header>
+
+      <!-- HOME -->
+      <section class="page active-page" id="page-home">
+
+        <div class="welcome-banner">
+
+          <!-- MY DAY DASHBOARD -->
+          <section class="myday-section">
+            <div class="myday-heading">
+              <div>
+                <p class="eyebrow">A FRESH START</p>
+                <h2>Make today count 🌿</h2>
+                <p>Small steps are still progress. Let's make today meaningful.</p>
+              </div>
+              <div class="myday-date" id="myday-date"></div>
+            </div>
+
+            <div class="myday-grid">
+              <div class="myday-card energy-card">
+                <h3>How is your energy today?</h3>
+                <p>Choose a pace that feels right.</p>
+                <div class="energy-options">
+                  <button type="button" data-energy="low">🌱 Low</button>
+                  <button type="button" data-energy="medium">🌤️ Medium</button>
+                  <button type="button" data-energy="high">☀️ High</button>
+                </div>
+                <p id="energy-message" class="myday-message">
+                  Choose your energy level.
+                </p>
+              </div>
+
+              <div class="myday-card progress-card">
+                <h3>Today's progress</h3>
+                <div class="progress-number" id="myday-progress">0%</div>
+                <div class="progress-track">
+                  <div id="myday-progress-bar"></div>
+                </div>
+                <p id="myday-task-count">0 of 0 tasks completed</p>
+              </div>
+            </div>
+
+            <div class="myday-card priorities-card">
+              <h3>⭐ Your top 3 priorities</h3>
+              <p>What are the three things that matter most today?</p>
+
+              <input id="priority-one" placeholder="1. My most important task">
+              <input id="priority-two" placeholder="2. Another important task">
+              <input id="priority-three" placeholder="3. One more thing">
+
+              <button class="primary-button" id="save-priorities" type="button">
+                Save my priorities
+              </button>
+              <p id="priority-message" class="myday-message"></p>
+            </div>
+
+            <div class="myday-card suggestion-card">
+              <h3>🌼 A little guidance for today</h3>
+              <p id="myday-suggestion">
+                Choose your energy level to receive a suggestion.
+              </p>
+            </div>
+          </section>
+          <!-- END MY DAY DASHBOARD -->
+
+          <div>
+            <p class="eyebrow">YOUR DAY, YOUR PACE</p>
+            <h1>Hello, sunshine! ☀</h1>
+            <p>You don't need to do everything. Just begin somewhere.</p>
+          </div>
+          <div class="banner-decoration">🌼</div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A MOMENT FOR YOURSELF</p>
+            <h2>How are you feeling today?</h2>
+          </div>
+          <button class="text-button" data-page="mindspace" type="button">
+            Check in →
+          </button>
+        </div>
+
+        <div class="mood-row">
+          <button class="mood-button" data-mood="Happy" type="button">😊<span>Happy</span></button>
+          <button class="mood-button" data-mood="Calm" type="button">😌<span>Calm</span></button>
+          <button class="mood-button" data-mood="Okay" type="button">🙂<span>Okay</span></button>
+          <button class="mood-button" data-mood="Tired" type="button">😴<span>Tired</span></button>
+          <button class="mood-button" data-mood="Stressed" type="button">😟<span>Stressed</span></button>
+        </div>
+
+        <p id="home-mood-result" class="muted-text">
+          Your feelings are welcome here.
+        </p>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LITTLE WORLD</p>
+            <h2>Where would you like to go?</h2>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <button class="module-card green-card" data-page="mindspace" type="button">
+            <span>🌿</span>
+            <h3>Mindspace</h3>
+            <p>Pause, reflect and care for yourself.</p>
+            <b>Explore →</b>
+          </button>
+
+          <button class="module-card pink-card" data-page="flowboard" type="button">
+            <span>🎨</span>
+            <h3>Flowboard</h3>
+            <p>Collect ideas, dreams and goals.</p>
+            <b>Explore →</b>
+          </button>
+
+          <button class="module-card yellow-card" data-page="planner" type="button">
+            <span>🌻</span>
+            <h3>Planner</h3>
+            <p>Turn little steps into progress.</p>
+            <b>Explore →</b>
+          </button>
+
+          <button class="module-card blue-card" data-page="focus" type="button">
+            <span>⏳</span>
+            <h3>Focus</h3>
+            <p>Make time for what matters.</p>
+            <b>Explore →</b>
+          </button>
+
+          <button class="module-card purple-card" data-page="creative" type="button">
+            <span>✎</span>
+            <h3>Creative Space</h3>
+            <p>Make, imagine and express yourself.</p>
+            <b>Explore →</b>
+          </button>
+
+          <button class="module-card peach-card" data-page="unplug" type="button">
+            <span>☁️</span>
+            <h3>Unplug</h3>
+            <p>Enjoy a little life beyond the screen.</p>
+            <b>Explore →</b>
+          </button>
+
+          <button class="module-card green-card" data-page="circle" type="button">
+            <span>♡</span>
+            <h3>MOCO Circle</h3>
+            <p>Share ideas, questions and experiences.</p>
+            <b>Join the Circle →</b>
+          </button>
+        </div>
+
+        <div class="bottom-note">
+          “You are allowed to grow at your own pace.” ♡
+        </div>
+      </section>
+
+      <!-- MINDS PACE -->
+      <section class="page" id="page-mindspace">
+        <p class="eyebrow">PAUSE AND CHECK IN</p>
+        <h1>Your Mindspace 🌿</h1>
+        <p class="page-intro">
+          There is no perfect score. Just notice how you feel.
+        </p>
+
+        <div class="panel">
+          <h2>Your daily wellbeing check-in</h2>
+
+          <label for="energy-level">Energy level</label>
+          <select id="energy-level">
+            <option value="1">1 - Very low</option>
+            <option value="2">2 - Low</option>
+            <option value="3" selected>3 - Okay</option>
+            <option value="4">4 - Good</option>
+            <option value="5">5 - Very high</option>
+          </select>
+
+          <label for="stress-level">Stress level</label>
+          <select id="stress-level">
+            <option value="1">1 - Very calm</option>
+            <option value="2">2 - A little stressed</option>
+            <option value="3" selected>3 - Moderate</option>
+            <option value="4">4 - Quite stressed</option>
+            <option value="5">5 - Very stressed</option>
+          </select>
+
+          <label for="sleep-hours">Hours of sleep last night</label>
+          <input id="sleep-hours" type="number" min="0" max="24" step="0.5" value="8">
+
+          <button id="save-wellbeing" class="primary-button" type="button">
+            Save today's check-in
+          </button>
+          <p id="wellbeing-status" class="muted-text" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <h2>How are you feeling today?</h2>
+          <div class="mood-row">
+            <button class="mood-button" data-mood="Happy" type="button">😊<span>Happy</span></button>
+            <button class="mood-button" data-mood="Calm" type="button">😌<span>Calm</span></button>
+            <button class="mood-button" data-mood="Okay" type="button">🙂<span>Okay</span></button>
+            <button class="mood-button" data-mood="Tired" type="button">😴<span>Tired</span></button>
+            <button class="mood-button" data-mood="Stressed" type="button">😟<span>Stressed</span></button>
+          </div>
+          <p id="mindspace-mood-result" class="muted-text">
+            Your feelings are welcome here.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2>Something I'm grateful for ♡</h2>
+          <textarea id="gratitude-input" placeholder="One little thing I appreciate today..."></textarea>
+          <button id="save-gratitude" class="primary-button" type="button">
+            Save gratitude
+          </button>
+          <p id="gratitude-status" class="muted-text" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <h2>My weekly wellbeing 🌼</h2>
+          <div id="weekly-summary">
+            Complete your first check-in to begin your weekly summary.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Recent check-ins</h2>
+          <div id="wellbeing-history">
+            Your check-in history will appear here.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>What is on your mind?</h2>
+          <textarea id="reflection-input" placeholder="Write anything. This space is yours..."></textarea>
+          <button id="save-reflection" class="primary-button" type="button">
+            Save reflection
+          </button>
+          <p id="reflection-status" class="muted-text" aria-live="polite"></p>
+          <div id="reflection-history"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Remember your small wins</h2>
+          <p class="muted-text">
+            Something you did today that deserves appreciation.
+          </p>
+          <textarea id="win-input" placeholder="Today, I'm proud of myself because..."></textarea>
+          <button id="save-win" class="primary-button" type="button">
+            Save my little win
+          </button>
+          <p id="win-status" class="muted-text" aria-live="polite"></p>
+          <div id="win-history"></div>
+        </div>
+      </section>
+
+      <!-- FLOWBOARD -->
+      <section class="page" id="page-flowboard">
+        <p class="eyebrow">LET YOUR IDEAS FLOW</p>
+        <h1>Your Flowboard 🎨</h1>
+        <p class="page-intro">A place for random thoughts, big dreams and everything in between.</p>
+        <div class="panel">
+          <h2>Add a new sticky note</h2>
+          <textarea id="note-input" placeholder="An idea, a goal, a thought..."></textarea>
+          <div class="planner-fields">
+            <label for="note-category">Choose a category</label>
+            <select id="note-category">
+              <option value="Ideas">Ideas</option>
+              <option value="Goals">Goals</option>
+              <option value="Study">Study</option>
+              <option value="Career">Career</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <button id="add-note" class="primary-button" type="button">+ Add to my board</button>
+          <p id="note-status" class="muted-text" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h2>My ideas and notes</h2>
+          <input id="note-search" type="search" placeholder="Search your notes..." aria-label="Search your notes">
+          <div id="notes-board" class="notes-board"></div>
+        </div>
+      </section>
+
+      <!-- PLANNER -->
+      <section class="page" id="page-planner">
+        <p class="eyebrow">ONE STEP AT A TIME</p>
+        <h1>Your Planner 🌻</h1>
+        <p class="page-intro">Make a realistic plan. Progress matters more than perfection.</p>
+        <div class="panel">
+          <h2>Add a little step</h2>
+          <input id="task-input" type="text" placeholder="Write a task or small goal...">
+          <div class="planner-fields">
+            <div>
+              <label for="task-category">Category</label>
+              <select id="task-category">
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Career">Career</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div>
+              <label for="task-deadline">Due date (optional)</label>
+              <input id="task-deadline" type="date">
+            </div>
+          </div>
+          <button id="add-task" class="primary-button" type="button">+ Add task</button>
+          <p id="task-status" class="muted-text" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h2>My little steps</h2>
+          <div class="task-filters" aria-label="Filter tasks">
+            <button type="button" class="secondary-button active" data-task-filter="all">All</button>
+            <button type="button" class="secondary-button" data-task-filter="pending">To do</button>
+            <button type="button" class="secondary-button" data-task-filter="completed">Completed</button>
+          </div>
+          <ul id="task-list" class="task-list"></ul>
+          <p id="task-count" class="muted-text" aria-live="polite">No tasks yet. Start with one small step.</p>
+        </div>
+      </section>
+
+      <!-- FOCUS -->
+      <section class="page" id="page-focus">
+        <p class="eyebrow">GIVE YOURSELF SOME SPACE</p>
+        <h1>Focus Time ⏳</h1>
+        <p class="page-intro">
+          Focus gently. Take breaks. You don't need to rush.
+        </p>
+
+        <div class="panel timer-panel">
+          <p class="eyebrow">YOUR FOCUS SESSION</p>
+          <div id="timer-display" class="timer-display">25:00</div>
+          <p id="timer-message">One thing at a time.</p>
+
+          <div class="timer-controls">
+            <button id="start-timer" class="primary-button" type="button">Start</button>
+            <button id="pause-timer" class="secondary-button" type="button">Pause</button>
+            <button id="reset-timer" class="secondary-button" type="button">Reset</button>
+          </div>
+
+          <p class="muted-text">A simple 25-minute focus session.</p>
+        </div>
+      </section>
+
+      <!-- CREATIVE SPACE -->
+      <section class="page" id="page-creative">
+        <p class="eyebrow">MAKE ROOM FOR IMAGINATION</p>
+        <h1>Your Creative Space ✎</h1>
+        <p class="page-intro">
+          Not everything needs to be productive. Some things are simply worth creating.
+        </p>
+
+        <div class="panel creative-prompt">
+          <span>✿ TODAY'S CREATIVE PROMPT</span>
+          <h2 id="creative-prompt-text">
+            Write about a place where you feel completely at peace.
+          </h2>
+          <button id="new-prompt" class="secondary-button" type="button">
+            Give me another idea ↻
+          </button>
+        </div>
+
+        <div class="panel">
+          <h2>Your creative journal</h2>
+          <textarea id="journal-input" placeholder="Write, dream, sketch ideas in words..."></textarea>
+          <button id="save-journal" class="primary-button" type="button">
+            Save my thoughts
+          </button>
+          <p id="journal-status" class="muted-text" aria-live="polite"></p>
+          <div id="journal-history"></div>
+        </div>
+      </section>
+
+      <!-- UNPLUG -->
+      <section class="page" id="page-unplug">
+        <p class="eyebrow">LIFE IS HAPPENING OUT THERE</p>
+        <h1>Time to Unplug ☁️</h1>
+        <p class="page-intro">
+          A little reminder to step away from the screen and enjoy the world around you.
+        </p>
+
+        <div class="activity-grid">
+          <div class="activity-card">
+            🌳
+            <h3>Take a walk</h3>
+            <p>Go outside and notice five things around you.</p>
+          </div>
+          <div class="activity-card">
+            🎵
+            <h3>Listen to music</h3>
+            <p>Play a song you love without multitasking.</p>
+          </div>
+          <div class="activity-card">
+            📖
+            <h3>Read something</h3>
+            <p>Spend ten minutes with a book or article.</p>
+          </div>
+          <div class="activity-card">
+            🏸
+            <h3>Move your body</h3>
+            <p>Stretch, play or enjoy a little movement.</p>
+          </div>
+          <div class="activity-card">
+            ☕
+            <h3>Take a slow break</h3>
+            <p>Make a drink and enjoy a quiet moment.</p>
+          </div>
+          <div class="activity-card">
+            ✏️
+            <h3>Create something</h3>
+            <p>Draw, write or make something just for fun.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOCO CIRCLE -->
+      <section class="page" id="page-circle">
+        <p class="eyebrow">A SPACE TO SHARE AND GROW</p>
+        <h1>MOCO Circle 🫂</h1>
+        <p class="page-intro">
+          Share your thoughts, ask questions and learn from other students.
+        </p>
+
+        <div class="panel">
+          <h2>Share something with the Circle</h2>
+
+          <form id="circle-post-form">
+            <select id="circle-category" required>
+              <option value="Ideas">💡 Ideas</option>
+              <option value="Problems">🫂 Problems</option>
+              <option value="Study & Career">📚 Study & Career</option>
+              <option value="Suggestions">🌱 Suggestions</option>
+              <option value="Experiences">✨ Experiences</option>
+            </select>
+
+            <textarea
+              id="circle-post-input"
+              placeholder="What's on your mind? Share an idea, problem or suggestion..."
+              required
+            ></textarea>
+
+            <button class="primary-button" type="submit">
+              Share with Circle
+            </button>
+          </form>
+
+          <p id="circle-status" class="muted-text" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Community conversations 🌼</h2>
+          <div id="circle-posts">
+            Posts will appear here.
+          </div>
+        </div>
+
+        <p class="muted-text">
+          This is currently a local prototype. Posts are saved only in this
+          browser and are not visible to other students.
+        </p>
+      </section>
+      <!-- END MOCO CIRCLE -->
+
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button type="button" data-page="home">
+        <span>⌂</span>Home
+      </button>
+      <button type="button" data-page="planner">
+        <span>▦</span>Planner
+      </button>
+      <button type="button" data-page="focus">
+        <span>◷</span>Focus
+      </button>
+      <button type="button" data-page="flowboard">
+        <span>✎</span>Ideas
+      </button>
+      <button type="button" data-page="circle">
+        <span>♡</span>Circle
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script src="js/app.js"></script>
+</body>
+</html>
